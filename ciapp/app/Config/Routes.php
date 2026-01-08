@@ -7,10 +7,22 @@ use CodeIgniter\Router\RouteCollection;
  */
 
 $routes->get('/', 'Home::index');
+
+$routes->group("", ["filter" => "auth"], static function ($routes) {
+    $routes->get("set-password", "Password::set");
+    $routes->post("set-password", "Password::update");
+});
+
 $routes->get('articles/', 'Articles::index');
 $routes->get('articles/(:num)', 'Articles::show/$1');
 $routes->get('articles/new', 'Articles::new', ["as" => "articles.new"]);
-$routes->post('articles/create', 'Articles::create');
-$routes->get('articles/edit/(:num)', 'Articles::edit/$1');
-$routes->post('articles/update/(:num)', 'Articles::update/$1');
-$routes->match(["get", "delete"], 'articles/delete/(:num)', 'Articles::delete/$1');
+$routes->post('articles', 'Articles::create');
+$routes->get('articles/(:num)/edit', 'Articles::edit/$1');
+$routes->get('articles/(:num)/delete', 'Articles::confirmDelete/$1');
+$routes->post('articles/(:num)/delete', 'Articles::delete/$1');
+$routes->post('articles/(:num)', 'Articles::update/$1');
+
+service('auth')->routes($routes);
+
+
+// $routes->resource('articles', ["placeholder" => "(:num)"]);

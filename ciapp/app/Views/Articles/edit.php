@@ -22,7 +22,8 @@
 
 <?php endif; ?>
 
-<?= form_open("articles/update/" . $article->id) ?>
+<?= form_open("articles/" . $article->id) ?>
+
 
 <?= $this->include("Articles/form") ?>
 

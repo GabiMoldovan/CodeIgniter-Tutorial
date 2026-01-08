@@ -15,14 +15,15 @@ class Articles extends BaseController
         $this->articleModel = new ArticleModel;
     }
 
-
-    protected $helpers = ['form'];
-
     public function index(): string
     {
-        $articles = $this->articleModel->findAll();
+        $articles = $this->articleModel
+            ->select('article.*, users.first_name')
+            ->join('users', 'users.id = article.users_id', 'left')
+            ->orderBy('article.created_at', 'desc')
+            ->paginate(3);
 
-        return view('Articles/index', ["articles" => $articles]);
+        return view('Articles/index', ["articles" => $articles, "pager" => $this->articleModel->pager]);
     }
 
     public function show($id)
@@ -40,6 +41,7 @@ class Articles extends BaseController
     public function create()
     {
         $article = new Article($this->request->getPost());
+
         $id = $this->articleModel->insert($article);
 
         if($id === false) // if validation doesn't pass, it means that $id is false
@@ -64,6 +66,8 @@ class Articles extends BaseController
         $article = $this->getArticleOr404($id);
         $article->fill($this->request->getPost());
 
+        $article->__unset('_method');
+
         if(!$article->hasChanged())
         {
             return redirect()->back()->with("message", "Nothing to update");
@@ -76,17 +80,19 @@ class Articles extends BaseController
         return redirect()->to("articles/$id")->with("errors", $this->articleModel->errors())->withInput();
     }
 
+    public function confirmDelete($id)
+    {
+        $article = $this->getArticleOr404($id);
+        return view('Articles/delete', ["article" => $article]);
+    }
+
+
     public function delete($id)
     {
         $article = $this->getArticleOr404($id);
 
-        if($this->request->is("delete"))
-        {
-            $this->articleModel->delete($id);
-            return redirect()->to("articles")->with("message", "Article successfully deleted");
-        }
-
-        return view('Articles/delete', ["article" => $article]);
+        $this->articleModel->delete($id);
+        return redirect()->to("articles")->with("message", "Article successfully deleted");
     }
 
 

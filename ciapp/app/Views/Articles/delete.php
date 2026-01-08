@@ -8,9 +8,7 @@
 
 <p>Are you sure?</p>
 
-<?= form_open("articles/delete/" . $article->id) ?>
-
-<input type="hidden" name="_method" value="delete">
+<?= form_open("articles/" . $article->id . "/delete", ['method' => 'post']) ?>
 
 <button type="submit">Yes</button>
 
