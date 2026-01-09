@@ -6,6 +6,22 @@
 
 <?= $this->section('content') ?>
 
+</br>
+
+<?php if ($article->image): ?>
+
+    <img src="<?= url_to("Article\Image::get", $article->id) ?>">
+
+    <?= form_open("articles/" . $article->id . "/image/delete") ?>
+        <button type="submit">Delete</button>
+    </form>
+
+<?php else: ?>
+
+    <a href="<?= url_to("Article\Image::new", $article->id)?>">Edit Image</a>
+
+<?php endif; ?>
+
 <article>
     <h2><?= esc($article->title) ?></h2>
 
