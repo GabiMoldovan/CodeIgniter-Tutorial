@@ -4,6 +4,9 @@
     <meta charset="UTF-8">
     <title><?= $this->renderSection("title") ?></title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/water.css@2/out/water.css">
+    <!-- FullCalendar CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.11/index.global.min.css" rel="stylesheet">
+
 </head>
 <body>
 
@@ -13,6 +16,7 @@
     <?php if (auth()->loggedIn()): ?>
 
         <a href="<?= url_to("articles") ?>">Articles</a>
+        <a href="<?= url_to("massageAppointments") ?>">Massage Appointments</a>
 
         <?php if(auth()->user()->inGroup("admin")):?>
 
@@ -43,5 +47,11 @@
 <?php endif; ?>
 
 <?= $this->renderSection('content') ?>
+
+
+<!-- JS (CDN, sigur că există) -->
+<script src="https://cdn.jsdelivr.net/npm/moment@2.30.1/min/moment.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.11/index.global.min.js"></script>
+
 </body>
 </html>

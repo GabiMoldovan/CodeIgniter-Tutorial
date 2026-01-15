@@ -26,6 +26,10 @@ $routes->post("articles/(:num)/image/create", "Article\Image::create/$1");
 $routes->get("articles/(:num)/image", "Article\Image::get/$1");
 $routes->post("articles/(:num)/image/delete", "Article\Image::delete/$1");
 
+$routes->get('massageAppointments', 'MassageAppointments::index');
+$routes->post('massageAppointments', 'MassageAppointments::create');
+$routes->post('massageAppointments/(:num)/update', 'MassageAppointments::update/$1');
+
 
 service('auth')->routes($routes);
 
